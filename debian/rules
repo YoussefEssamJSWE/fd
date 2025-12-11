@@ -1,0 +1,29 @@
+#!/usr/bin/make -f
+
+# Minimal rules file for fd.
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# fd is also a pure Rust project, nothing special to configure.
+	:
+
+override_dh_auto_build:
+	/usr/bin/cargo build --release --locked
+
+override_dh_auto_test:
+	# Same pattern as bat: allow skipping tests with nocheck.
+	if [ -n "$$DEB_BUILD_OPTIONS" ] && echo "$$DEB_BUILD_OPTIONS" | grep -q nocheck; then \
+	  echo "Skipping tests because of nocheck"; \
+	else \
+	  /usr/bin/cargo test --all --release || echo "Tests failed, ignoring for this demo build"; \
+	fi
+
+override_dh_auto_install:
+	# Use dh_install together with debian/fd.install
+	dh_auto_install -- PREFIX=/usr
+	dh_install

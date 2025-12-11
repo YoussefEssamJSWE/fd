@@ -1,0 +1,23 @@
+# Packaging for fd (upstream name). In Ubuntu/Debian this is usually
+# called fd-find, but here I stay close to upstream for a portfolio PPA.
+Source: fd
+Section: utils
+Priority: optional
+Maintainer: Youssef Essam <youssef.essam@example.com>
+Build-Depends: debhelper-compat (= 13),
+               cargo,
+               rustc,
+               pkg-config,
+               libssl-dev,
+               zlib1g-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/sharkdp/fd
+Rules-Requires-Root: no
+
+Package: fd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: simple, fast and user-friendly alternative to find
+ fd is a simple, fast and user-friendly alternative to find.
+ For this project I kept the packaging minimal and focused on
+ getting clean builds and PPA/CI integration.

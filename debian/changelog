@@ -1,0 +1,5 @@
+fd (8.5.0-1ubuntu1) noble; urgency=medium
+
+  * First cut of the packaging for my personal PPA and CI demos.
+
+ -- Youssef Essam <youssef.essam@example.com>  Wed, 10 Dec 2025 14:40:00 +0200

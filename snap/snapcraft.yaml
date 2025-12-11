@@ -1,0 +1,28 @@
+name: fd-ubuntu-portfolio
+base: core22
+version: "8.5.0"
+summary: "A simple, fast and user-friendly alternative to find"
+description: |
+  fd is a simple, fast and user-friendly alternative to find.
+  This snap is just for demo/portfolio purposes and not meant
+  to replace the official distro packages.
+
+grade: devel
+confinement: strict
+
+apps:
+  fd:
+    command: bin/fd
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  fd:
+    plugin: rust
+    source: https://github.com/sharkdp/fd.git
+    source-tag: v8.5.0
+    build-packages:
+      - pkg-config
+      - libssl-dev
+      - zlib1g-dev
